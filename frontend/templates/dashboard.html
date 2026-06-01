@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body class="dashboard-body">
+    <div class="topbar">
+        <h2><a href="/dashboard">Anotador</a></h2>
+        <div style="display: flex; gap: 10px;">
+            <button class="btn" style="background-color: #f39c12;" onclick="abrirModal('modal-familias')">Editar Famílias</button>
+            <button class="btn" style="background-color: #f39c12;" onclick="abrirModal('modal-organismos')">Editar Organismos</button>
+            <a href="/editor" class="btn" style="text-decoration: none; background-color: #2ecc71;">Anotar Novo Gene</a>
+        </div>
+    </div>
+
+    <div class="dashboard-container">
+        
+        <div class="filters-bar">
+            <div class="filter-group">
+                <label for="filtro-organismo">Filtrar por Organismo:</label>
+                <select id="filtro-organismo">
+                    <option value="">Todos os Organismos</option>
+                    </select>
+            </div>
+            <div class="filter-group">
+                <label for="filtro-familia-texto">Buscar por Família:</label>
+                <input type="text" id="filtro-familia-texto" placeholder="Digite o nome (Ex: HKT)..." style="padding: 8px 10px; border: 1px solid #cbd5e1; border-radius: 4px; background-color: #f8fafc; color: #1e293b; outline: none;">
+            </div>
+            <div class="filter-group" style="align-items: flex-end;">
+                <button id="btn-limpar-filtros" class="btn" style="background-color: #95a5a6; padding: 8px 12px;">Limpar Filtros</button>
+            </div>
+        </div>
+
+        <div id="container-tabelas-agrupadas">
+            <div style="text-align: center; padding: 40px; color: #7f8c8d; background: white; border-radius: 6px; box-shadow: 0 1px 3px rgba(0,0,0,0.1);">
+                Carregando dados agrupados...
+            </div>
+        </div>
+    </div>
+
+    <div id="modal-organismos" class="modal-overlay">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Editar Organismos</h3>
+                <button class="close-btn" onclick="fecharModal('modal-organismos')">✖</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-rapido">
+                    <input type="text" id="inp-novo-organismo" placeholder="Ex: Arabidopsis thaliana">
+                    <button class="btn" id="btn-add-organismo" style="background-color: #2ecc71;">Adicionar</button>
+                </div>
+                <ul class="lista-gerenciamento" id="lista-organismos">
+                    </ul>
+            </div>
+        </div>
+    </div>
+
+    <div id="modal-familias" class="modal-overlay">
+        <div class="modal-content" style="max-width: 600px;">
+            <div class="modal-header">
+                <h3>Editar Famílias Multigênicas</h3>
+                <button class="close-btn" onclick="fecharModal('modal-familias')">✖</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-rapido" style="flex-direction: column; gap: 10px;">
+                    <input type="text" id="inp-nova-familia" placeholder="Nome da Família (Ex: HKT)">
+                    <textarea id="inp-desc-familia" placeholder="Descrição curta (Opcional)" rows="2" style="padding: 8px; border: 1px solid #cbd5e1; border-radius: 4px; font-family: inherit; resize: vertical;"></textarea>
+                    <button class="btn" id="btn-add-familia" style="background-color: #2ecc71; align-self: flex-start;">Adicionar Família</button>
+                </div>
+                <ul class="lista-gerenciamento" id="lista-familias" style="margin-top: 15px;">
+                    </ul>
+            </div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+</body>
+</html>
