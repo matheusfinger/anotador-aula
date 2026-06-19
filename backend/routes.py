@@ -288,7 +288,8 @@ def init_routes(app):
             }
             filtro_ncbi = entrez_queries.get(grupo, None)
 
-            result_handle = NCBIWWW.qblast("blastn", "nt", sequencia_pura, entrez_query=filtro_ncbi)
+            # Adicionamos megablast=True para forçar a procura por "Highly similar sequences"
+            result_handle = NCBIWWW.qblast("blastn", "nt", sequencia_pura, entrez_query=filtro_ncbi, megablast=True)
             blast_xml = result_handle.read()
             result_handle.close()
 
